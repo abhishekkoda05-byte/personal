@@ -41,7 +41,7 @@ function Page4() {
   const videos = [
     { src: vedio1, tilt: "tilt-right-soft", caption: "Enemy ko maine damage kiya, credit isne leliya...💀, but pro player kalsi unte booyah 👑. " },
     { src: vedio2, tilt: "tilt-left-soft", caption: "- Booyah ke peeche asli chor.- Enemy se zyada apne teammate se danger hai." },
-    { src: vedio3, tilt: "tilt-right", caption: "epudu ala navutu happy ga undu ba enjoy chey life ... with ur frnds and family .😂💞" },
+    { src: vedio3, tilt: "tilt-right", caption: "epudu ala navutu happy ga undu ba enjoy chey life ... with ur frnds and family .😂💞 " },
   ];
 
  
@@ -50,6 +50,7 @@ function Page4() {
       <button onClick={() => Ref.current.play()}>
          Play Music 🎵
          </button>
+         <button onClick={() =>  navigate("/Page5")}>Dogs..</button>
        <audio ref={Ref} src={song4} loop />
       <div className="g4-decor g4-decor-heart g4-decor-heart-1" aria-hidden="true"></div>
       <div className="g4-decor g4-decor-heart g4-decor-heart-2" aria-hidden="true"></div>

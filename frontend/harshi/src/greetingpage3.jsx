@@ -1,9 +1,20 @@
 import "./g3.css";
+import song from "./files/song3.mp3";
+import { useRef, useEffect } from "react";
 
 function Page3(){
+   const Ref = useRef();
+   useEffect(() => {
+      if(Ref.current){
+         Ref.current.pause();
+         Ref.current.currentTimme = 0;
+      }
+   }, [])
 return (
     // para-1
     <div className="g3-page">
+      <audio ref={Ref} src={song} loop />
+       <button onClick={() => Ref.current.play()}>Song Tho Chanduvu <br/> chadavali anipistadi..🫶🏻</button>
        <p>
         Hii Harshini <img src="https://i.pinimg.com/736x/3a/f1/01/3af101913f8a552032e1171410a7f658.jpg" width="50"/>..... First Happy New Year
          <img src="https://i.pinimg.com/736x/96/83/07/9683070a408adadc1127587a40dd9d47.jpg" />
