@@ -1,8 +1,18 @@
 
 import { useNavigate } from "react-router-dom"
 import "./g1.css"
+import song from  "./files/song1.mp3"
 
 function Page1(){
+  const audio = new Audio(song);
+audio.loop = true;
+const handleEnter = () => {
+    audio.play().catch(error => {
+        console.log("Audio playback failed:", error);
+    });
+
+    navigate("/Page2");
+};
 const navigate = useNavigate();
     return (
       <div className="welcome-page page1">
@@ -52,7 +62,7 @@ const navigate = useNavigate();
             </div>
           </div>
 
-          <button className="enter-btn" onClick={() => navigate("/Page2")}>
+          <button className="enter-btn" onClick={handleEnter}>
             <span className="btn-glow" aria-hidden="true"></span>
             <span className="btn-text">ikada nokkali Amma Haru</span>
           </button>

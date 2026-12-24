@@ -403,6 +403,59 @@ img {
 
 .page2.welcome-page {
   padding-top: 86px;
+  background-image:
+    linear-gradient(180deg, rgba(45, 20, 38, 0.2) 0%, rgba(55, 28, 45, 0.1) 40%, rgba(40, 20, 35, 0.24) 100%),
+    url("./files/sakura-paradise.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #f6d9e6;
+}
+
+.page2 .welcome-card {
+  background: linear-gradient(180deg, rgba(255, 248, 251, 0.28) 0%, rgba(255, 240, 246, 0.18) 100%);
+  border: 1px solid rgba(255, 225, 235, 0.45);
+  box-shadow:
+    0 20px 60px rgba(70, 30, 45, 0.2),
+    0 0 80px rgba(255, 190, 215, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.page2 .title-line {
+  color: #fff6fa;
+  text-shadow:
+    0 0 10px rgba(255, 210, 228, 0.7),
+    0 0 28px rgba(255, 160, 195, 0.35),
+    0 4px 16px rgba(80, 30, 50, 0.35);
+}
+
+.page2 .title-name {
+  background: linear-gradient(180deg, #fff9fc 0%, #ffd6e6 45%, #f2aeca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(200, 110, 150, 0.35));
+}
+
+.page2 .nickname {
+  color: #fff0f6;
+  text-shadow: 0 2px 12px rgba(120, 50, 75, 0.35), 0 0 24px rgba(255, 200, 220, 0.35);
+}
+
+.page2 .enter-btn {
+  color: #fff7fb;
+  background: linear-gradient(135deg, #f2a7c2 0%, #e68daf 45%, #d97aa6 100%);
+  box-shadow:
+    0 8px 24px rgba(180, 90, 130, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+    0 0 30px rgba(255, 190, 215, 0.35);
+}
+
+.page2 .enter-btn:hover {
+  box-shadow:
+    0 14px 34px rgba(180, 90, 130, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 0 44px rgba(255, 200, 225, 0.5);
 }
 
 .page2 > button:not(.review-btn) {
@@ -417,20 +470,20 @@ img {
   max-width: calc(100% - 50px);
   min-height: 40px;
   padding: 10px 20px;
-  color: #fffafc;
+  color: #fff7fb;
   font-family: "Baloo 2", "Poppins", "Segoe UI", sans-serif;
   font-size: clamp(0.76rem, 1.7vw, 0.95rem);
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 4px rgba(90, 30, 55, 0.25);
+  border: 1px solid rgba(255, 225, 238, 0.85);
   border-radius: 999px;
-  background: linear-gradient(135deg, #ff6fa8 0%, #e85a9a 35%, #b86adf 100%);
+  background: linear-gradient(135deg, #f2a7c2 0%, #e68daf 45%, #d97aa6 100%);
   box-shadow:
-    0 8px 24px rgba(255, 105, 160, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
-    0 0 30px rgba(255, 120, 180, 0.35);
+    0 8px 24px rgba(180, 90, 130, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+    0 0 28px rgba(255, 190, 215, 0.35);
   cursor: pointer;
   overflow-wrap: anywhere;
   backdrop-filter: blur(8px);
@@ -440,11 +493,11 @@ img {
 
 .page2 > button:not(.review-btn):hover {
   transform: translateY(-2px) scale(1.04);
-  filter: brightness(1.06);
+  filter: brightness(1.05);
   box-shadow:
-    0 12px 30px rgba(255, 105, 160, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.4) inset,
-    0 0 42px rgba(255, 140, 200, 0.45);
+    0 12px 30px rgba(180, 90, 130, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 0 36px rgba(255, 200, 225, 0.5);
 }
 
 .page2 > button:not(.review-btn):active {

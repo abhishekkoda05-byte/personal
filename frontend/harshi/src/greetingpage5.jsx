@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+﻿import { useRef, useEffect, useState } from "react";
 import { useNavigate  } from "react-router-dom";
 import "./g5.css";
 import d1 from "./files/d1.mp4";
@@ -7,6 +7,14 @@ import d3 from "./files/d3.jpg";
 import d4 from "./files/d4.jpg";
 import image from "./files/us5.jpg"
 import song from "./files/1.mp3"
+import v4 from "./files/v4.mp4"
+import v5 from "./files/v5.mp4"
+import v6 from "./files/v6.mp4"
+import v7 from "./files/v7.mp4"
+import dog1 from "./files/dog1.jpeg"
+
+
+
 
 function Page5(){
     const navigate = useNavigate();
@@ -17,8 +25,14 @@ const [ isOpen, setisOpen ] = useState(false);
   const memories = [
     { type: "video", src: d1, tilt: "g5-tilt-right-soft" },
     { type: "video", src: d2, tilt: "g5-tilt-left-soft" },
-    { type: "photo", src: d3, alt: "Scrapbook memory photo 1", tilt: "g5-tilt-left" },
+    { type: "video", src: v4, tilt: "g5-tilt-right-soft", fill: true, controls: false },
+    { type: "video", src: v5, tilt: "g5-tilt-left-soft", fill: true, controls: false },
+    { type: "video", src: v6, tilt: "g5-tilt-right-soft", fill: true, controls: false },
+    { type: "video", src: v7, tilt: "g5-tilt-left-soft", fill: true, controls: false },
+     { type: "photo", src: d3, alt: "Scrapbook memory photo 1", tilt: "g5-tilt-left" },
     { type: "photo", src: d4, alt: "Scrapbook memory photo 2", tilt: "g5-tilt-right" },
+    { type: "photo", src: dog1, alt: "Scrapbook dog photo 1", tilt: "g5-tilt-right-soft", fill: true, dog: "g5-dog1-photo" },
+    
   ];
 
     return (
@@ -51,23 +65,23 @@ const [ isOpen, setisOpen ] = useState(false);
             memory.type === "photo" ? (
               <figure
                 key={`photo-${index + 1}`}
-                className={`g5-card g5-card-photo ${memory.tilt}`}
+                className={`g5-card ${memory.fill ? "g5-card-video g5-card-video-fill" : "g5-card-photo"} ${memory.tilt}`}
               >
-                <div className="g5-tape g5-tape-top" aria-hidden="true"></div>
-                <div className="g5-media-wrap">
+                <div className={`g5-tape ${memory.fill ? "g5-tape-corner" : "g5-tape-top"}`} aria-hidden="true"></div>
+                <div className={`g5-media-wrap${memory.fill ? " g5-video-wrap" : ""}${memory.dog ? " g5-dog-photo-wrap" : ""}`}>
                   <img
                     src={memory.src}
                     alt={memory.alt}
-                    className="g5-media"
+                    className={`g5-media${memory.dog ? ` g5-dog-photo ${memory.dog}` : memory.fill ? " g5-video" : ""}`}
                     loading="lazy"
                   />
                 </div>
-                <div className="g5-sticker g5-sticker-heart" aria-hidden="true">♥</div>
+                <div className={`g5-sticker ${memory.fill ? "g5-sticker-star" : "g5-sticker-heart"}`} aria-hidden="true">{memory.fill ? "✦" : "♥"}</div>
               </figure>
             ) : (
               <figure
                 key={`video-${index + 1}`}
-                className={`g5-card g5-card-video ${memory.tilt}`}
+                className={`g5-card g5-card-video ${memory.fill ? "g5-card-video-fill" : ""} ${memory.tilt}`}
               >
                 <div className="g5-tape g5-tape-corner" aria-hidden="true"></div>
                 <div className="g5-media-wrap g5-video-wrap">

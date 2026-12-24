@@ -1,28 +1,34 @@
-import { useRef, useEffect} from "react";
+import {  useEffect} from "react";
 import { useNavigate } from "react-router-dom"
-import song1 from "./files/song1.mp3";
+import song1 from "./files/song3.mp3"
+import song4 from "./files/song2.mp3"
 import "./app.css";
 import "./g3.css";
 
 function Page2() {
-  const Ref = useRef(null);
+ 
   const navigate = useNavigate();
+  const audio = new Audio(song1);
+  const ad = new Audio(song4);
+  function handle(){
+    audio.play().catch(error => {
+      console.log(error);
+    });
+    navigate("/Page3")
+  }
+  function handle2(){
+    ad.play().catch(error => {
+      console.log(error);
+    })
+    navigate("/Page4")
+  }
 
-   useEffect(() => {
-      return () => {
-         if(Ref.current){
-            Ref.current.pause();
-            Ref.current.currentTime = 0;
-         }
-      }
-   },[]);
-   
 
   return (
     
     <div className="welcome-page page2">
-      <audio ref={Ref} src={song1} loop />
-      <button className="review-btn" onClick={() => navigate("/Page3")}>
+      
+      <button className="review-btn" onClick={handle}>
         Small Message Kali unte chaduv <br/>2026 na review
       </button>
       <div className="sky" aria-hidden="true">
@@ -70,12 +76,8 @@ function Page2() {
           />
         </div>
 
-        <button className="enter-btn" onClick={() => Ref.current.play()}>
-          <span className="btn-glow" aria-hidden="true"></span>
-          <span className="btn-text">song</span>
-        </button>
       </main>
-      <button   className="next-page-btn" onClick={() => {navigate("/Page4")}}>Next Page Ki podama Haru..</button>
+      <button   className="next-page-btn" onClick={handle2}>Next Page Ki podama Haru..</button>
     </div>
   );
 }

@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 2400" width="1600" height="2400">
+  <defs>
+    <linearGradient id="paperBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d5bd"/>
+      <stop offset="50%" stop-color="#f0dfc8"/>
+      <stop offset="100%" stop-color="#e5d1b6"/>
+    </linearGradient>
+    <linearGradient id="paperSheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf7ec"/>
+      <stop offset="45%" stop-color="#faf0e2"/>
+      <stop offset="100%" stop-color="#f5e7d4"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f1c2cc" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#f3d3d9" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f3d3d9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e9c7a9" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e9c7a9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topWash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8c5a4d" stop-opacity="0.4"/>
+      <stop offset="55%" stop-color="#a36c5d" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#a36c5d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9dce2"/>
+      <stop offset="100%" stop-color="#e7a4b3"/>
+    </linearGradient>
+    <linearGradient id="petalLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0f2"/>
+      <stop offset="100%" stop-color="#f1c2cc"/>
+    </linearGradient>
+    <filter id="grainNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono">
+        <feFuncA type="linear" slope="0.09"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#8f6c56" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="grain" width="220" height="220" patternUnits="userSpaceOnUse">
+      <rect width="220" height="220" fill="#c8ac90" filter="url(#grainNoise)"/>
+    </pattern>
+    <pattern id="washiStripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="14" height="14" fill="#f1d9c8" fill-opacity="0.82"/>
+      <rect width="5" height="14" fill="#e5b7bd" fill-opacity="0.45"/>
+    </pattern>
+    <pattern id="washiDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#f3e3cc" fill-opacity="0.85"/>
+      <circle cx="5" cy="5" r="2.3" fill="#dfa3ad" fill-opacity="0.55"/>
+      <circle cx="14" cy="14" r="2.3" fill="#dfa3ad" fill-opacity="0.55"/>
+    </pattern>
+    <pattern id="washiCheck" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#f7e6d5" fill-opacity="0.85"/>
+      <rect width="20" height="6" fill="#e9c3a9" fill-opacity="0.38"/>
+      <rect width="6" height="20" fill="#e9c3a9" fill-opacity="0.38"/>
+    </pattern>
+
+    <g id="flower">
+      <g fill="url(#petal)" stroke="#da9cab" stroke-width="1" stroke-opacity="0.55">
+        <ellipse cx="0" cy="-20" rx="11" ry="18"/>
+        <ellipse cx="0" cy="-20" rx="11" ry="18" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-20" rx="11" ry="18" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-20" rx="11" ry="18" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-20" rx="11" ry="18" transform="rotate(288)"/>
+      </g>
+      <g fill="url(#petalLight)" opacity="0.7">
+        <ellipse cx="0" cy="-19" rx="6" ry="12"/>
+        <ellipse cx="0" cy="-19" rx="6" ry="12" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-19" rx="6" ry="12" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-19" rx="6" ry="12" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-19" rx="6" ry="12" transform="rotate(288)"/>
+      </g>
+      <circle cx="0" cy="0" r="7.5" fill="#e8c17d"/>
+      <circle cx="-2" cy="-2" r="2" fill="#fff3d9" opacity="0.8"/>
+    </g>
+
+    <g id="leaf">
+      <path d="M0,0 C10,-15 28,-17 35,-4 C26,9 10,11 0,0 Z" fill="#b7c7ab" stroke="#9fb394" stroke-width="1" stroke-opacity="0.5"/>
+      <path d="M2,0 C12,-3 23,-4 32,-4" fill="none" stroke="#8fa583" stroke-width="1" opacity="0.7"/>
+    </g>
+
+    <path id="heart" d="M0,9 C-14,-3 -17,-15 -8,-18 C-3,-19 0,-15 0,-11 C0,-15 3,-19 8,-18 C17,-15 14,-3 0,9 Z"/>
+    <path id="star" d="M0,-14 L3.1,-4.4 L13.2,-4.4 L5.1,1.7 L8.1,11.4 L0,5.4 L-8.1,11.4 L-5.1,1.7 L-13.2,-4.4 L-3.1,-4.4 Z"/>
+
+    <g id="paw">
+      <path d="M0,3 C-11,3 -15,12 -11,19 C-7,25 7,25 11,19 C15,12 11,3 0,3 Z"/>
+      <ellipse cx="-13" cy="-4" rx="4.6" ry="6.2" transform="rotate(-20 -13 -4)"/>
+      <ellipse cx="-4.5" cy="-11" rx="4.6" ry="6.4" transform="rotate(-7 -4.5 -11)"/>
+      <ellipse cx="5" cy="-11" rx="4.6" ry="6.4" transform="rotate(7 5 -11)"/>
+      <ellipse cx="13.5" cy="-4" rx="4.6" ry="6.2" transform="rotate(20 13.5 -4)"/>
+    </g>
+
+    <g id="washiStrip">
+      <path d="M0,3 L8,0 L16,3 L24,0 L32,3 L40,0 L48,3 L56,0 L64,3 L72,0 L80,3 L88,0 L96,3 L104,0 L112,3 L120,0 L128,3 L136,0 L144,3 L150,1 L150,31 L144,34 L136,31 L128,34 L120,31 L112,34 L104,31 L96,34 L88,31 L80,34 L72,31 L64,34 L56,31 L48,34 L40,31 L32,34 L24,31 L16,34 L8,31 L0,34 Z" stroke="#d6bba3" stroke-width="0.8" stroke-opacity="0.5"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="2400" fill="url(#paperBase)"/>
+
+  <g opacity="0.75">
+    <ellipse cx="120" cy="140" rx="440" ry="380" fill="url(#blush)"/>
+    <ellipse cx="1480" cy="160" rx="430" ry="370" fill="url(#blush)"/>
+    <ellipse cx="120" cy="2240" rx="460" ry="390" fill="url(#blush)"/>
+    <ellipse cx="1480" cy="2230" rx="450" ry="400" fill="url(#blush)"/>
+    <ellipse cx="800" cy="1200" rx="620" ry="900" fill="url(#warmGlow)" opacity="0.45"/>
+  </g>
+
+  <g filter="url(#paperShadow)">
+    <path d="M22,36 L58,30 L96,38 L134,29 L172,36 L210,28 L248,37 L286,30 L324,38 L362,29 L400,36 L438,30 L476,37 L514,28 L552,36 L590,30 L628,38 L666,29 L704,36 L742,30 L780,37 L818,29 L856,36 L894,30 L932,38 L970,29 L1008,36 L1046,30 L1084,37 L1122,28 L1160,36 L1198,30 L1236,38 L1274,29 L1312,36 L1350,30 L1388,37 L1426,28 L1464,36 L1502,30 L1540,38 L1578,30
+      L1572,80 L1580,130 L1571,180 L1579,230 L1572,280 L1580,330 L1571,380 L1579,430 L1572,480 L1580,530 L1571,580 L1579,630 L1572,680 L1580,730 L1571,780 L1579,830 L1572,880 L1580,930 L1571,980 L1579,1030 L1572,1080 L1580,1130 L1571,1180 L1579,1230 L1572,1280 L1580,1330 L1571,1380 L1579,1430 L1572,1480 L1580,1530 L1571,1580 L1579,1630 L1572,1680 L1580,1730 L1571,1780 L1579,1830 L1572,1880 L1580,1930 L1571,1980 L1579,2030 L1572,2080 L1580,2130 L1571,2180 L1579,2230 L1572,2280 L1580,2330 L1574,2370
+      L1536,2378 L1498,2370 L1460,2379 L1422,2371 L1384,2378 L1346,2370 L1308,2379 L1270,2371 L1232,2378 L1194,2370 L1156,2379 L1118,2371 L1080,2378 L1042,2370 L1004,2379 L966,2371 L928,2378 L890,2370 L852,2379 L814,2371 L776,2378 L738,2370 L700,2379 L662,2371 L624,2378 L586,2370 L548,2379 L510,2371 L472,2378 L434,2370 L396,2379 L358,2371 L320,2378 L282,2370 L244,2379 L206,2371 L168,2378 L130,2370 L92,2379 L54,2371 L26,2376
+      L30,2326 L22,2276 L30,2226 L22,2176 L30,2126 L22,2076 L30,2026 L22,1976 L30,1926 L22,1876 L30,1826 L22,1776 L30,1726 L22,1676 L30,1626 L22,1576 L30,1526 L22,1476 L30,1426 L22,1376 L30,1326 L22,1276 L30,1226 L22,1176 L30,1126 L22,1076 L30,1026 L22,976 L30,926 L22,876 L30,826 L22,776 L30,726 L22,676 L30,626 L22,576 L30,526 L22,476 L30,426 L22,376 L30,326 L22,276 L30,226 L22,176 L30,126 L22,76 Z" fill="url(#paperSheet)"/>
+  </g>
+
+  <g opacity="0.55">
+    <path d="M0,0 L260,0 L220,42 L170,30 L120,48 L70,34 L28,52 L0,38 Z" fill="#fff8ee" filter="url(#paperShadow)"/>
+    <path d="M1600,0 L1360,0 L1400,38 L1450,26 L1500,46 L1550,32 L1600,50 Z" fill="#fff8ee" filter="url(#paperShadow)"/>
+    <path d="M0,2400 L250,2400 L210,2358 L160,2372 L110,2352 L60,2368 L0,2350 Z" fill="#fff9ef" filter="url(#paperShadow)"/>
+    <path d="M1600,2400 L1350,2400 L1390,2360 L1440,2374 L1490,2354 L1540,2370 L1600,2352 Z" fill="#fff9ef" filter="url(#paperShadow)"/>
+  </g>
+
+  <rect width="1600" height="2400" fill="url(#grain)" opacity="0.55"/>
+
+  <g fill="#c8a892" opacity="0.16">
+    <circle cx="410" cy="310" r="3"/><circle cx="1190" cy="420" r="2.5"/><circle cx="740" cy="760" r="3"/>
+    <circle cx="320" cy="1020" r="2"/><circle cx="1280" cy="1120" r="3"/><circle cx="520" cy="1480" r="2.5"/>
+    <circle cx="1060" cy="1680" r="3"/><circle cx="280" cy="1880" r="2.5"/><circle cx="1340" cy="1960" r="3"/>
+    <circle cx="820" cy="2120" r="2"/><circle cx="650" cy="560" r="2"/><circle cx="960" cy="1320" r="2.5"/>
+  </g>
+
+  <rect x="52" y="52" width="1496" height="2296" rx="20" fill="none" stroke="#d8b4a8" stroke-width="3" stroke-dasharray="10 13" opacity="0.36"/>
+
+  <g>
+    <g transform="translate(125,145) rotate(-16) scale(1.18)"><use xlink:href="#leaf" transform="rotate(150)"/><use xlink:href="#leaf" transform="rotate(210)"/></g>
+    <g transform="translate(95,120) scale(1.15)"><use xlink:href="#flower"/></g>
+    <g transform="translate(175,85) rotate(24) scale(0.85)"><use xlink:href="#flower"/></g>
+    <g transform="translate(185,190) rotate(-14) scale(0.72)"><use xlink:href="#flower"/></g>
+    <g transform="translate(65,235) rotate(30) scale(0.62)"><use xlink:href="#flower"/></g>
+    <g transform="translate(125,145) rotate(-16) scale(1.18)"><use xlink:href="#leaf" transform="rotate(20)"/><use xlink:href="#leaf" transform="rotate(-30)"/></g>
+
+    <g transform="translate(1475,145) rotate(16) scale(1.18)"><use xlink:href="#leaf" transform="rotate(30)"/><use xlink:href="#leaf" transform="rotate(-30)"/></g>
+    <g transform="translate(1505,120) scale(1.15)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1425,85) rotate(-24) scale(0.85)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1415,190) rotate(14) scale(0.72)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1535,235) rotate(-30) scale(0.62)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1475,145) rotate(16) scale(1.18)"><use xlink:href="#leaf" transform="rotate(150)"/><use xlink:href="#leaf" transform="rotate(210)"/></g>
+
+    <g transform="translate(125,2255) rotate(16) scale(1.2)"><use xlink:href="#leaf" transform="rotate(150)"/><use xlink:href="#leaf" transform="rotate(210)"/></g>
+    <g transform="translate(95,2280) scale(1.15)"><use xlink:href="#flower"/></g>
+    <g transform="translate(175,2315) rotate(-24) scale(0.85)"><use xlink:href="#flower"/></g>
+    <g transform="translate(185,2210) rotate(14) scale(0.72)"><use xlink:href="#flower"/></g>
+    <g transform="translate(65,2165) rotate(-30) scale(0.62)"><use xlink:href="#flower"/></g>
+    <g transform="translate(125,2255) rotate(16) scale(1.2)"><use xlink:href="#leaf" transform="rotate(20)"/><use xlink:href="#leaf" transform="rotate(-30)"/></g>
+
+    <g transform="translate(1475,2255) rotate(-16) scale(1.2)"><use xlink:href="#leaf" transform="rotate(30)"/><use xlink:href="#leaf" transform="rotate(-30)"/></g>
+    <g transform="translate(1505,2280) scale(1.15)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1425,2315) rotate(24) scale(0.85)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1415,2210) rotate(-14) scale(0.72)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1535,2165) rotate(30) scale(0.62)"><use xlink:href="#flower"/></g>
+    <g transform="translate(1475,2255) rotate(-16) scale(1.2)"><use xlink:href="#leaf" transform="rotate(150)"/><use xlink:href="#leaf" transform="rotate(210)"/></g>
+  </g>
+
+  <g opacity="0.42" fill="#d58d9a">
+    <use xlink:href="#heart" transform="translate(275,340) rotate(-14) scale(1.15)"/>
+    <use xlink:href="#heart" transform="translate(1330,320) rotate(16) scale(0.95)"/>
+    <use xlink:href="#heart" transform="translate(120,820) rotate(-20) scale(0.9)"/>
+    <use xlink:href="#heart" transform="translate(1470,910) rotate(12) scale(1.05)"/>
+    <use xlink:href="#heart" transform="translate(290,1360) rotate(10) scale(0.85)"/>
+    <use xlink:href="#heart" transform="translate(1310,1520) rotate(-12) scale(1.1)"/>
+    <use xlink:href="#heart" transform="translate(150,1820) rotate(18) scale(0.95)"/>
+    <use xlink:href="#heart" transform="translate(1430,2020) rotate(-16) scale(0.9)"/>
+    <use xlink:href="#heart" transform="translate(790,2260) rotate(8) scale(1.05)"/>
+  </g>
+
+  <g opacity="0.46" fill="#d8a35d">
+    <use xlink:href="#star" transform="translate(360,240) rotate(12) scale(0.9)"/>
+    <use xlink:href="#star" transform="translate(1240,235) rotate(-10) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(70,640) rotate(18) scale(0.95)"/>
+    <use xlink:href="#star" transform="translate(1530,690) rotate(-14) scale(0.9)"/>
+    <use xlink:href="#star" transform="translate(230,1160) rotate(-8) scale(0.8)"/>
+    <use xlink:href="#star" transform="translate(1380,1240) rotate(14) scale(1)"/>
+    <use xlink:href="#star" transform="translate(90,1580) rotate(10) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(1510,1760) rotate(-12) scale(0.95)"/>
+    <use xlink:href="#star" transform="translate(420,2180) rotate(16) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(1190,2190) rotate(-8) scale(0.9)"/>
+  </g>
+
+  <g opacity="0.36" fill="#b98873">
+    <use xlink:href="#paw" transform="translate(210,500) rotate(-18) scale(1.1)"/>
+    <use xlink:href="#paw" transform="translate(1390,550) rotate(16) scale(1)"/>
+    <use xlink:href="#paw" transform="translate(110,1080) rotate(12) scale(0.95)"/>
+    <use xlink:href="#paw" transform="translate(1490,1320) rotate(-14) scale(1.1)"/>
+    <use xlink:href="#paw" transform="translate(250,1700) rotate(-10) scale(1)"/>
+    <use xlink:href="#paw" transform="translate(1350,1860) rotate(20) scale(0.95)"/>
+    <use xlink:href="#paw" transform="translate(680,2330) rotate(-12) scale(1.05)"/>
+    <use xlink:href="#paw" transform="translate(980,430) rotate(14) scale(0.85)"/>
+  </g>
+
+  <g opacity="0.85">
+    <g transform="translate(260,55) rotate(-7)"><use xlink:href="#washiStrip" fill="url(#washiStripes)"/></g>
+    <g transform="translate(1180,62) rotate(9)"><use xlink:href="#washiStrip" fill="url(#washiDots)"/></g>
+    <g transform="translate(56,620) rotate(86)"><use xlink:href="#washiStrip" fill="url(#washiCheck)"/></g>
+    <g transform="translate(1500,1140) rotate(94)"><use xlink:href="#washiStrip" fill="url(#washiStripes)"/></g>
+    <g transform="translate(220,2315) rotate(8)"><use xlink:href="#washiStrip" fill="url(#washiDots)"/></g>
+    <g transform="translate(1190,2320) rotate(-9)"><use xlink:href="#washiStrip" fill="url(#washiCheck)"/></g>
+  </g>
+
+  <g opacity="0.55">
+    <g transform="translate(1380,300) rotate(12)">
+      <circle cx="0" cy="0" r="46" fill="#fff8ef" stroke="#dfaeb6" stroke-width="2" stroke-dasharray="5 5"/>
+      <use xlink:href="#heart" transform="scale(1.25)"/>
+    </g>
+    <g transform="translate(210,2070) rotate(-11)">
+      <circle cx="0" cy="0" r="46" fill="#fff8ef" stroke="#dfaeb6" stroke-width="2" stroke-dasharray="5 5"/>
+      <use xlink:href="#paw" transform="translate(0,-6) scale(1.1)"/>
+    </g>
+  </g>
+
+  <g opacity="0.35" stroke="#c79f8e" stroke-width="2" fill="none">
+    <path d="M300,1140 L300,1185 L345,1185"/>
+    <path d="M1300,1140 L1300,1185 L1255,1185"/>
+    <path d="M300,1740 L300,1695 L345,1695"/>
+    <path d="M1300,1740 L1300,1695 L1255,1695"/>
+  </g>
+
+  <ellipse cx="800" cy="215" rx="620" ry="275" fill="url(#topWash)" filter="url(#softBlur)"/>
+</svg>

@@ -13,8 +13,33 @@ function Page3(){
 return (
     // para-1
     <div className="g3-page">
-      <audio ref={Ref} src={song} loop />
-       <button onClick={() => Ref.current.play()}>Song Tho Chanduvu <br/> chadavali anipistadi..🫶🏻</button>
+      <div className="g3-galaxy" aria-hidden="true">
+        <div className="g3-nebula g3-nebula-a"></div>
+        <div className="g3-nebula g3-nebula-b"></div>
+        <div className="g3-nebula g3-nebula-c"></div>
+        <div className="g3-milkyway"></div>
+        <div className="g3-starfield g3-starfield-sm"></div>
+        <div className="g3-starfield g3-starfield-md"></div>
+        <div className="g3-starfield g3-starfield-lg"></div>
+        <div className="g3-glow g3-glow-pink"></div>
+        <div className="g3-glow g3-glow-violet"></div>
+        <div className="g3-shooting-stars">
+          <span className="g3-shooting-star g3-shooting-star-1"></span>
+          <span className="g3-shooting-star g3-shooting-star-2"></span>
+          <span className="g3-shooting-star g3-shooting-star-3"></span>
+        </div>
+        <div className="g3-dust">
+          <span className="g3-dust-particle g3-dust-particle-1"></span>
+          <span className="g3-dust-particle g3-dust-particle-2"></span>
+          <span className="g3-dust-particle g3-dust-particle-3"></span>
+          <span className="g3-dust-particle g3-dust-particle-4"></span>
+          <span className="g3-dust-particle g3-dust-particle-5"></span>
+          <span className="g3-dust-particle g3-dust-particle-6"></span>
+          <span className="g3-dust-particle g3-dust-particle-7"></span>
+          <span className="g3-dust-particle g3-dust-particle-8"></span>
+        </div>
+      </div>
+     
        <p>
         Hii Harshini <img src="https://i.pinimg.com/736x/3a/f1/01/3af101913f8a552032e1171410a7f658.jpg" width="50"/>..... First Happy New Year
          <img src="https://i.pinimg.com/736x/96/83/07/9683070a408adadc1127587a40dd9d47.jpg" />
