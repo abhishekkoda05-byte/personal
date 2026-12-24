@@ -6,7 +6,8 @@ import d2 from "./files/d2.mp4";
 import d3 from "./files/d3.jpg";
 import d4 from "./files/d4.jpg";
 import image from "./files/us5.jpg"
-import song from "./files/1.mp3"
+import song from "./files/s1.mp3"
+import s2 from "./files/s2.mp3"
 import v4 from "./files/v4.mp4"
 import v5 from "./files/v5.mp4"
 import v6 from "./files/v6.mp4"
@@ -19,6 +20,7 @@ import dog1 from "./files/dog1.jpeg"
 function Page5(){
     const navigate = useNavigate();
 const Ref = useRef(null);
+const s2Ref = useRef(null);
 const [ isOpen, setisOpen ] = useState(false);
 
 useEffect(() => {
@@ -27,6 +29,39 @@ useEffect(() => {
         if (audio) {
             audio.pause();
             audio.currentTime = 0;
+        }
+    };
+}, []);
+
+useEffect(() => {
+    const s1Audio = Ref.current;
+    const s2Audio = s2Ref.current;
+    const pauseS2 = () => {
+        if (s2Audio) {
+            s2Audio.pause();
+        }
+    };
+    const pauseS1 = () => {
+        if (s1Audio) {
+            s1Audio.pause();
+        }
+    };
+
+    if (s1Audio) {
+        s1Audio.addEventListener("play", pauseS2);
+    }
+    if (s2Audio) {
+        s2Audio.addEventListener("play", pauseS1);
+    }
+
+    return () => {
+        if (s1Audio) {
+            s1Audio.removeEventListener("play", pauseS2);
+        }
+        if (s2Audio) {
+            s2Audio.removeEventListener("play", pauseS1);
+            s2Audio.pause();
+            s2Audio.currentTime = 0;
         }
     };
 }, []);
@@ -114,6 +149,13 @@ useEffect(() => {
             )
           )}
         </main>
+        <audio
+          ref={s2Ref}
+          src={s2}
+          loop
+          controls
+          style={{ display: "block", width: "min(260px, 80vw)", height: "36px", margin: "0 auto 24px" }}
+        />
         {isOpen && (
           <div className="g5-surprise-overlay">
             <div className="g5-surprise-card">
