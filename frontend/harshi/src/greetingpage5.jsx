@@ -18,8 +18,18 @@ import dog1 from "./files/dog1.jpeg"
 
 function Page5(){
     const navigate = useNavigate();
-const Ref = useRef();
+const Ref = useRef(null);
 const [ isOpen, setisOpen ] = useState(false);
+
+useEffect(() => {
+    const audio = Ref.current;
+    return () => {
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    };
+}, []);
 
 
   const memories = [
@@ -40,9 +50,12 @@ const [ isOpen, setisOpen ] = useState(false);
         <audio ref={Ref} src={song} loop />
             <div className="g5-gift-trigger" onClick={() => {
         setisOpen(true);
-        Ref.current.play().catch(error => {
-            console.log("Audio playback failed:", error);
-        });
+        const audio = Ref.current;
+        if (audio && audio.paused) {
+            audio.play().catch(error => {
+                console.log("Audio playback failed:", error);
+            });
+        }
         }}>
         <span className="g5-gift-emoji" aria-hidden="true">🎁</span>
         <span>Tap <br /> For <br /> surprise</span>

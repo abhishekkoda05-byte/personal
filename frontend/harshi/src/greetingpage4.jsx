@@ -1,4 +1,4 @@
-﻿import { useEffect } from "react"
+﻿import { useEffect, useRef } from "react"
 import {useNavigate } from "react-router-dom";
 import "./g4.css";
 import vedio1 from "./files/v1.mp4";
@@ -14,7 +14,22 @@ import song4 from "./files/song2.mp3"
 
 function Page4() {
    const navigate = useNavigate();
-  
+   const audioRef = useRef(null);
+
+   useEffect(() => {
+      const audio = audioRef.current;
+      if (audio) {
+         audio.play().catch(error => {
+            console.log("Audio playback failed:", error);
+         });
+
+         return () => {
+            audio.pause();
+            audio.currentTime = 0;
+         };
+      }
+   }, []);
+
   const photos = [
     {
       src: us3,
@@ -38,6 +53,7 @@ function Page4() {
  
   return (
     <div className="g4-page">
+      <audio ref={audioRef} src={song4} loop />
    
          <button onClick={() =>  navigate("/Page5")}>Dogs..</button>
       <div className="g4-decor g4-decor-heart g4-decor-heart-1" aria-hidden="true"></div>

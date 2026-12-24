@@ -3,16 +3,24 @@ import song from "./files/song3.mp3";
 import { useRef, useEffect } from "react";
 
 function Page3(){
-   const Ref = useRef();
+   const Ref = useRef(null);
    useEffect(() => {
-      if(Ref.current){
-         Ref.current.pause();
-         Ref.current.currentTimme = 0;
+      const audio = Ref.current;
+      if (audio) {
+         audio.play().catch(error => {
+            console.log("Audio playback failed:", error);
+         });
+
+         return () => {
+            audio.pause();
+            audio.currentTime = 0;
+         };
       }
    }, [])
 return (
     // para-1
     <div className="g3-page">
+      <audio ref={Ref} src={song} loop />
       <div className="g3-galaxy" aria-hidden="true">
         <div className="g3-nebula g3-nebula-a"></div>
         <div className="g3-nebula g3-nebula-b"></div>

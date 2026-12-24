@@ -1,21 +1,34 @@
 
+import { useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import "./g1.css"
 import song from  "./files/song1.mp3"
 
 function Page1(){
-  const audio = new Audio(song);
-audio.loop = true;
-const handleEnter = () => {
-    audio.play().catch(error => {
-        console.log("Audio playback failed:", error);
-    });
+  const navigate = useNavigate();
+  const audioRef = useRef(null);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.play().catch(error => {
+        console.log("Audio playback failed:", error);
+      });
+
+      return () => {
+        audio.pause();
+        audio.currentTime = 0;
+      };
+    }
+  }, []);
+
+  const handleEnter = () => {
     navigate("/Page2");
-};
-const navigate = useNavigate();
+  };
+
     return (
       <div className="welcome-page page1">
+        <audio ref={audioRef} src={song} loop />
         <div className="sky" aria-hidden="true">
           <span className="star s1"></span>
           <span className="star s2"></span>

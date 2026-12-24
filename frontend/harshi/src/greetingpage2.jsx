@@ -1,32 +1,42 @@
-import {  useEffect} from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom"
 import song1 from "./files/song3.mp3"
 import song4 from "./files/song2.mp3"
+import song from "./files/song1.mp3"
 import "./app.css";
 import "./g3.css";
 
 function Page2() {
- 
+
   const navigate = useNavigate();
-  const audio = new Audio(song1);
-  const ad = new Audio(song4);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.play().catch(error => {
+        console.log("Audio playback failed:", error);
+      });
+
+      return () => {
+        audio.pause();
+        audio.currentTime = 0;
+      };
+    }
+  }, []);
+
   function handle(){
-    audio.play().catch(error => {
-      console.log(error);
-    });
     navigate("/Page3")
   }
   function handle2(){
-    ad.play().catch(error => {
-      console.log(error);
-    })
     navigate("/Page4")
   }
 
 
   return (
-    
+
     <div className="welcome-page page2">
+      <audio ref={audioRef} src={song} loop data-next-song={song1} data-alt-song={song4} />
       
       <button className="review-btn" onClick={handle}>
         Small Message Kali unte chaduv <br/>2026 na review
