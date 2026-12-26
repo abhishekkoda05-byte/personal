@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from "react"
+﻿import { useEffect, useRef, useState  } from "react"
 import {useNavigate } from "react-router-dom";
 import "./g4.css";
 import vedio1 from "./files/v1.mp4";
@@ -11,10 +11,15 @@ import us4 from "./files/us4.jpg";
 import us6 from "./files/us6.jpg";
 import us7 from "./files/us7.jpg";
 import song4 from "./files/song2.mp3"
+import he from "./files/he1.mp4"
+import s from "./files/l1.mp3"
 
 function Page4() {
-   const navigate = useNavigate();
-   const audioRef = useRef(null);
+   const [ isOpen, setisOpen ] = useState(false);
+    const navigate = useNavigate();
+    const audioRef = useRef(null);
+    const letterAudioRef = useRef(null);
+    const hasOpenedRef = useRef(false);
 
    useEffect(() => {
       const audio = audioRef.current;
@@ -28,6 +33,76 @@ function Page4() {
             audio.currentTime = 0;
          };
       }
+   }, []);
+
+   useEffect(() => {
+      const bgAudio = audioRef.current;
+      const letterAudio = letterAudioRef.current;
+      if (!bgAudio || !letterAudio) return;
+
+      const resetLetterAudio = () => {
+         try {
+            letterAudio.currentTime = 0;
+         } catch (error) {
+            console.log("Letter audio reset failed:", error);
+         }
+      };
+
+      const playAudio = (audio, label) => {
+         try {
+            const result = audio.play();
+            if (result && typeof result.catch === "function") {
+               result.catch(error => {
+                  console.log(`${label} playback failed:`, error);
+               });
+            }
+         } catch (error) {
+            console.log(`${label} playback failed:`, error);
+         }
+      };
+
+      const handleLetterError = () => {
+         console.log("Letter audio loading failed:", letterAudio.error);
+      };
+
+      const handleBackgroundError = () => {
+         console.log("Background audio loading failed:", bgAudio.error);
+      };
+
+      letterAudio.addEventListener("error", handleLetterError);
+      bgAudio.addEventListener("error", handleBackgroundError);
+
+      if (isOpen) {
+         hasOpenedRef.current = true;
+         bgAudio.pause();
+         resetLetterAudio();
+         playAudio(letterAudio, "Letter audio");
+      } else {
+         letterAudio.pause();
+         resetLetterAudio();
+         if (hasOpenedRef.current) {
+            playAudio(bgAudio, "Background audio");
+         }
+      }
+
+      return () => {
+         letterAudio.removeEventListener("error", handleLetterError);
+         bgAudio.removeEventListener("error", handleBackgroundError);
+      };
+   }, [isOpen]);
+
+   useEffect(() => {
+      const audio = letterAudioRef.current;
+      return () => {
+         if (audio) {
+            audio.pause();
+            try {
+               audio.currentTime = 0;
+            } catch (error) {
+               console.log("Letter audio reset failed:", error);
+            }
+         }
+      };
    }, []);
 
   const photos = [
@@ -54,8 +129,10 @@ function Page4() {
   return (
     <div className="g4-page">
       <audio ref={audioRef} src={song4} loop />
+      <audio ref={letterAudioRef} src={s} loop hidden />
    
-         <button onClick={() =>  navigate("/Page5")}>Dogs..</button>
+          <button onClick={() =>  navigate("/Page5")}>Dogs..</button>
+          <button type="button" className="g4-post-button" onClick={() => setisOpen(true)}>💌 Post</button>
       <div className="g4-decor g4-decor-heart g4-decor-heart-1" aria-hidden="true"></div>
       <div className="g4-decor g4-decor-heart g4-decor-heart-2" aria-hidden="true"></div>
       <div className="g4-decor g4-decor-star g4-decor-star-1" aria-hidden="true"></div>
@@ -125,6 +202,43 @@ function Page4() {
           </figure>
         ))}
       </main>
+      {isOpen && (
+        <div className="g4-letter-overlay">
+          <div className="g4-letter" role="dialog" aria-modal="true" aria-label="A letter for you">
+            <button type="button" className="g4-letter-close" onClick={() => setisOpen(false)} aria-label="Close letter">×</button>
+            <div className="g4-letter-scroll">
+              <div className="g4-letter-ornament" aria-hidden="true">✦ ♥ ✦</div>
+              <p className="g4-letter-message">
+                <span className="g4-letter-greeting">Happy new year harshini..</span>
+                ❤️😊 last year chala ayyay anni manchike  
+                . But iam happy another year we both passed together.
+                 I hope 2027 kuda enni godvalu ayina em ayina kalse untam ani ankuntuna
+                  ,🫠😊. I know nen ante nek asala  istam ledu but parle nak nuv ante chala chala istam 
+                  🙂‍↔️ 💗  and if I ever made u unhappy because of my behaviour and make u uneasy or 
+                  uncomfortable iam really sorry 😔❤️‍🩹 . Kuka pila photo lo chala bagunav and baa  navutunav. mali padipenu 
+                  ..🫪🫠 ehehe .. okati chepna u show everyone ur kindness but u  show ur rude side and avoidant side 
+                  to me I think iam really special to u 🤭🤗 just kidding.. and I also wish u never lose ur spark for anyone
+                   😒( eh masakali masakali 😂) ... And don't push urself too hard in exams rtc health kuda mukyam ❤️‍🩹
+                    Sometimes when things get hard please don't forget me u can relay on me  please.🫠💌
+                   anyways epudu chepeve kopam ostadi nek mala kani nuv kopadini Chiraku techukuna nanu push chesina titina 
+                   archesina u will always be my sweet little ungreatful lovely Sweetiest potato...
+                <span className="g4-letter-closing">💗And my christmas gift em adiga telsa ( all i want for christmas is YOU.)🤫🎄</span>
+              </p>
+              <div className="g4-letter-video-frame">
+                <video src={he}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline/>
+              </div>
+              <p className="g4-letter-lyrics">
+                'Cause You Know That, Baby , I <br/>
+                I'm Your Biggest Fan <br/>I'll Follow You Until You Love Me🥰😩🫂(lyrics)
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

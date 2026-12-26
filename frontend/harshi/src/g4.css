@@ -1,4 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap");
 
 .g4-page {
   --paper: #fbf4ea;
@@ -569,5 +569,465 @@
   .g4-media,
   .g4-page > button {
     transition: none !important;
+  }
+}
+
+.g4-page > button.g4-post-button {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 11px 28px;
+  margin: 0 10px 14px 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(209, 132, 158, 0.62);
+  background: linear-gradient(135deg, #ffe8f0 0%, #f9c9d9 40%, #e9c8f4 74%, #dcc8f7 100%);
+  color: #7b3b55;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.24rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  cursor: pointer;
+  vertical-align: middle;
+  appearance: none;
+  -webkit-appearance: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 26px rgba(196, 118, 152, 0.3),
+    0 0 22px rgba(233, 179, 216, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 6px rgba(183, 109, 140, 0.12);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: g4-post-float 4s ease-in-out infinite;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    filter 0.28s ease;
+}
+
+.g4-page > button.g4-post-button::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.72);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.g4-page > button.g4-post-button::after {
+  content: "✦";
+  position: absolute;
+  top: -7px;
+  right: 14px;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  font-style: normal;
+  color: #d98aa8;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+  animation: g4-post-sparkle 2.8s ease-in-out infinite;
+}
+
+.g4-page > button.g4-post-button:hover {
+  transform: translateY(-4px) scale(1.05);
+  border-color: rgba(199, 108, 142, 0.85);
+  filter: saturate(1.08);
+  box-shadow:
+    0 16px 34px rgba(196, 118, 152, 0.4),
+    0 0 32px rgba(233, 179, 216, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.g4-page > button.g4-post-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.g4-page > button.g4-post-button:focus-visible {
+  outline: 3px solid rgba(216, 138, 168, 0.55);
+  outline-offset: 3px;
+}
+
+.g4-letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 214, 230, 0.18), transparent 62%),
+    rgba(36, 20, 29, 0.68);
+  backdrop-filter: blur(9px) saturate(0.92);
+  -webkit-backdrop-filter: blur(9px) saturate(0.92);
+  animation: g4-overlay-in 0.34s ease both;
+}
+
+.g4-letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 22px;
+  border: 1.5px solid rgba(211, 152, 168, 0.58);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 238, 244, 0.9), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(236, 224, 250, 0.75), transparent 46%),
+    linear-gradient(155deg, #fffaf1 0%, #fdf1f1 45%, #f7eef8 100%);
+  box-shadow:
+    0 32px 80px rgba(24, 10, 18, 0.46),
+    0 0 0 6px rgba(255, 243, 238, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  animation: g4-letter-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.g4-letter::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(202, 138, 158, 0.34);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.g4-letter-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(202, 132, 156, 0.5);
+  background: rgba(255, 250, 246, 0.9);
+  color: #8a4560;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(120, 62, 84, 0.16);
+  backdrop-filter: blur(4px);
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.g4-letter-close:hover {
+  transform: rotate(90deg) scale(1.08);
+  background: #fff5f8;
+  border-color: rgba(190, 104, 136, 0.85);
+  box-shadow: 0 8px 20px rgba(170, 86, 118, 0.26);
+}
+
+.g4-letter-close:active {
+  transform: rotate(90deg) scale(0.92);
+}
+
+.g4-letter-close:focus-visible {
+  outline: 3px solid rgba(216, 138, 168, 0.5);
+  outline-offset: 3px;
+}
+
+.g4-letter-scroll {
+  position: relative;
+  z-index: 2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(44px, 5vw, 58px) clamp(26px, 5vw, 52px) clamp(28px, 4vw, 40px);
+  box-sizing: border-box;
+}
+
+.g4-letter-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.g4-letter-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.g4-letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(202, 132, 156, 0.42);
+  border-radius: 999px;
+}
+
+.g4-letter-ornament {
+  margin: 0 auto 18px;
+  text-align: center;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.45em;
+  color: #c9849c;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.g4-letter-message {
+  margin: 0;
+  font-family: "Caveat", "Segoe UI", cursive;
+  font-size: clamp(1.32rem, 2.4vw, 1.58rem);
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: 0.005em;
+  color: #5b3a42;
+}
+
+.g4-letter-greeting {
+  display: block;
+  margin-bottom: 14px;
+  font-family: "Great Vibes", "Caveat", cursive;
+  font-size: clamp(2rem, 4.2vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: #a94d6b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.g4-letter-closing {
+  display: block;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border-left: 3px solid rgba(207, 124, 154, 0.65);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, rgba(255, 226, 237, 0.72), rgba(236, 224, 250, 0.5));
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 2.1vw, 1.38rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #8a3e5b;
+}
+
+.g4-letter-video-frame {
+  width: min(100%, 460px);
+  margin: 24px auto 0;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1.5px solid rgba(206, 148, 166, 0.45);
+  background: linear-gradient(145deg, #fffaf5 0%, #f7e8f0 100%);
+  box-shadow:
+    0 12px 28px rgba(90, 48, 62, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.g4-letter-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(40vh, 320px);
+  object-fit: contain;
+  border-radius: 10px;
+  background: #241a20;
+}
+
+.g4-letter-lyrics {
+  position: relative;
+  width: min(100%, 460px);
+  margin: 22px auto 0;
+  padding: 18px 26px 20px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(207, 124, 154, 0.52);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 232, 240, 0.85), transparent 48%),
+    linear-gradient(145deg, rgba(255, 248, 244, 0.92), rgba(244, 231, 250, 0.86));
+  box-shadow:
+    0 10px 24px rgba(90, 48, 62, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.68;
+  letter-spacing: 0.015em;
+  color: #8a3e5b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: g4-letter-in 0.5s ease 0.12s both;
+}
+
+.g4-letter-lyrics::before,
+.g4-letter-lyrics::after {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(207, 124, 154, 0.45);
+  background: #fff8f4;
+  color: #c66d8f;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-style: normal;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(120, 62, 84, 0.14);
+}
+
+.g4-letter-lyrics::before {
+  content: "♫";
+  top: -13px;
+  left: 18px;
+}
+
+.g4-letter-lyrics::after {
+  content: "♥";
+  right: 18px;
+  bottom: -13px;
+}
+
+@keyframes g4-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes g4-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes g4-post-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+@keyframes g4-post-sparkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(18deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .g4-page > button.g4-post-button {
+    min-height: 46px;
+    padding: 9px 22px;
+    margin: 0 8px 12px 0;
+    font-size: 1.12rem;
+  }
+
+  .g4-letter-overlay {
+    padding: 10px;
+  }
+
+  .g4-letter {
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+
+  .g4-letter::before {
+    inset: 7px;
+    border-radius: 12px;
+  }
+
+  .g4-letter-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.4rem;
+  }
+
+  .g4-letter-scroll {
+    padding: 46px 20px 24px;
+  }
+
+  .g4-letter-ornament {
+    margin-bottom: 12px;
+  }
+
+  .g4-letter-message {
+    font-size: 1.26rem;
+    line-height: 1.58;
+  }
+
+  .g4-letter-greeting {
+    font-size: 2rem;
+  }
+
+  .g4-letter-closing {
+    margin-top: 18px;
+    padding: 10px 14px;
+    font-size: 1.1rem;
+  }
+
+  .g4-letter-video-frame {
+    margin-top: 20px;
+  }
+
+  .g4-letter-video-frame video {
+    max-height: 34vh;
+  }
+
+  .g4-letter-lyrics {
+    margin-top: 18px;
+    padding: 16px 18px 18px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 420px) {
+  .g4-page > button.g4-post-button {
+    min-height: 44px;
+    padding: 8px 18px;
+    font-size: 1.04rem;
+  }
+
+  .g4-letter-scroll {
+    padding: 44px 16px 20px;
+  }
+
+  .g4-letter-message {
+    font-size: 1.2rem;
+  }
+
+  .g4-letter-greeting {
+    font-size: 1.8rem;
+  }
+
+  .g4-letter-lyrics {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g4-page > button.g4-post-button,
+  .g4-page > button.g4-post-button::after,
+  .g4-letter-overlay,
+  .g4-letter,
+  .g4-letter-lyrics {
+    animation: none !important;
   }
 }
