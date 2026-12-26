@@ -85,9 +85,9 @@ function Page2() {
             className="welcome-photo"
           />
         </div>
-
+         <button   className="next-page-btn" onClick={handle2}>Next Page Ki podama Haru..</button>
       </main>
-      <button   className="next-page-btn" onClick={handle2}>Next Page Ki podama Haru..</button>
+     
     </div>
   );
 }
