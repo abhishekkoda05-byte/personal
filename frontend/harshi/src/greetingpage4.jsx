@@ -232,8 +232,8 @@ function Page4() {
                   playsInline/>
               </div>
               <p className="g4-letter-lyrics">
-                'Cause You Know That, Baby , I <br/>
-                I'm Your Biggest Fan <br/>I'll Follow You Until You Love Me🥰😩🫂(lyrics)
+                 And This New Year Will Be Good Right?
+                 <br/> Weather it's good or not it is entirely up You.🫠💗😊
               </p>
             </div>
           </div>
